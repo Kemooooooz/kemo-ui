@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ستايل كيمو — kemo-ui</title>
+<meta name="description" content="ملف واحد فيه شكل شغلك: الألوان، الخط، النور، والمجسمات. الصقه في أي أداة تبني بيها موقع.">
+<meta name="theme-color" content="#0b1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1424; --night-2:#111d31; --navy:#16233a;
+  --gold:#c9a227; --gold-light:#e3c36b; --paper:#e8e1d0; --muted:#aab4c2;
+  --hairline:rgba(201,162,39,.22); --hairline-2:rgba(232,225,208,.10);
+  --s1:8px; --s2:12px; --s3:18px; --s4:28px; --s5:56px; --s6:84px;
+  --r-shell:22px; --r-card:16px; --r-group:14px; --r-control:12px; --r-field:11px; --r-small:10px;
+  --e1:0 1px 2px rgba(4,10,20,.5),0 1px 3px rgba(4,10,20,.35);
+  --e2:0 1px 2px rgba(4,10,20,.5),0 2px 10px rgba(4,10,20,.45);
+  --e3:0 2px 6px rgba(4,10,20,.5),0 24px 48px -20px rgba(0,0,0,.6);
+  --top:inset 0 1px 0 rgba(255,255,255,.14);
+  --move:320ms cubic-bezier(.2,.7,.3,1);
+  --micro:160ms ease; --state:180ms ease;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--night); color:var(--paper);
+  font-family:'Readex Pro','Segoe UI',Tahoma,system-ui,sans-serif;
+  font-size:15px; line-height:1.7; letter-spacing:0;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(120% 60% at 50% -8%, rgba(201,162,39,.14) 0%, rgba(201,162,39,0) 62%),
+    linear-gradient(180deg,#0d1a2e 0%, #0b1424 46%, #0a1220 100%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:720px; margin:0 auto; padding:0 18px}
+@media (min-width:720px){ .wrap{padding:0 22px} }
+
+/* ---------- hero ---------- */
+.hero{position:relative; padding:44px 0 0}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold-light); direction:ltr; unicode-bidi:isolate;
+}
+.eyebrow .dot{
+  width:6px; height:6px; border-radius:999px; background:var(--gold);
+  box-shadow:0 0 0 0 rgba(201,162,39,.5); animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.45);opacity:.85}50%{box-shadow:0 0 0 7px rgba(201,162,39,0);opacity:1}}
+h1{
+  font-size:clamp(38px,11.5vw,52px); line-height:1.08; font-weight:600;
+  margin:14px 0 0; letter-spacing:0;
+}
+h1 .en{
+  display:block; font-size:12.5px; font-weight:400; line-height:1.7;
+  color:var(--muted); letter-spacing:.18em; margin-top:10px;
+  direction:ltr; unicode-bidi:isolate; text-align:right;
+}
+.lede{margin:18px 0 0; font-size:15px; line-height:1.8; color:#cfd6e0; max-width:34em}
+.lede b{color:var(--paper); font-weight:600}
+
+/* ---------- the object ---------- */
+.obj{
+  position:relative; height:236px; margin:30px auto 0; max-width:420px;
+  perspective:900px; perspective-origin:50% 42%;
+}
+.ring{
+  position:absolute; inset:8px 26px; border-radius:50%;
+  background:conic-gradient(from 0deg, rgba(201,162,39,0) 0deg, rgba(201,162,39,.85) 40deg, rgba(227,195,107,.15) 130deg, rgba(201,162,39,0) 220deg, rgba(201,162,39,.5) 300deg, rgba(201,162,39,0) 360deg);
+  -webkit-mask:radial-gradient(closest-side, transparent 96%, #000 97%);
+  mask:radial-gradient(closest-side, transparent 96%, #000 97%);
+  opacity:.5; transform:rotateX(74deg);
+  animation:spin 26s linear infinite;
+}
+@keyframes spin{to{transform:rotateX(74deg) rotate(360deg)}}
+.stack{
+  position:absolute; left:50%; top:52%; width:184px; height:128px;
+  transform:translate(-50%,-50%) rotateX(16deg) rotateY(-18deg) rotateZ(-7deg);
+  transform-style:preserve-3d; animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  0%{transform:translate(-50%,-50%) rotateX(16deg) rotateY(-18deg) rotateZ(-7deg) translateY(0)}
+  100%{transform:translate(-50%,-50%) rotateX(13deg) rotateY(-8deg) rotateZ(-4deg) translateY(-10px)}
+}
+.sheet{
+  position:absolute; inset:0; border-radius:10px;
+  border:1px solid rgba(201,162,39,.55);
+  box-shadow:var(--top), 0 10px 24px -12px rgba(0,0,0,.8);
+}
+.sheet.s3{transform:translate3d(12px,14px,-30px); opacity:.45; background:linear-gradient(180deg,#1a2942 0%, #131f33 100%)}
+.sheet.s2{transform:translate3d(6px,7px,-14px); opacity:.72; background:linear-gradient(180deg,#1f3050 0%, #16233a 100%)}
+.sheet.s1{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 34%),
+    linear-gradient(168deg,#22344f 0%, #16233a 52%, #101a2b 100%);
+  box-shadow:var(--top), inset 0 -1px 0 rgba(0,0,0,.5), 0 18px 34px -16px rgba(0,0,0,.85);
+  overflow:hidden;
+}
+.sheet.s1::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(60% 44% at 26% 8%, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 70%);
+}
+.sheet.s1::after{
+  content:""; position:absolute; inset-inline-start:18px; inset-block-start:20px;
+  width:52px; height:2px; background:var(--gold); opacity:.9;
+  box-shadow:0 10px 0 -0.5px rgba(201,162,39,.5), 0 20px 0 -0.5px rgba(201,162,39,.35), 0 30px 0 -0.5px rgba(201,162,39,.22);
+}
+.cast{
+  position:absolute; left:50%; bottom:8px; width:190px; height:26px;
+  transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(closest-side, rgba(0,0,0,.62), rgba(0,0,0,0) 78%);
+  filter:blur(2px);
+}
+
+/* ---------- sections ---------- */
+section{position:relative; padding-top:var(--s6)}
+.num{
+  position:absolute; inset-block-start:22px; inset-inline-end:-6px;
+  font-size:112px; line-height:.8; font-weight:300; color:var(--gold); opacity:.085;
+  unicode-bidi:isolate; pointer-events:none; user-select:none; font-variant-numeric:tabular-nums;
+}
+@media (min-width:720px){ .num{font-size:190px; inset-block-start:30px} }
+h2{
+  font-size:17px; line-height:1.4; font-weight:600; margin:0 0 var(--s2);
+  padding-block-start:var(--s3); border-block-start:1px solid var(--hairline-2);
+  position:relative;
+}
+h2::before{
+  content:""; position:absolute; inset-block-start:-1px; inset-inline-start:0;
+  width:44px; height:1px; background:var(--gold);
+}
+p{margin:0 0 var(--s2)}
+.small{font-size:12.5px; color:var(--muted)}
+
+/* steps */
+.steps{list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; gap:var(--s2)}
+.step{
+  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;
+  padding:14px; border-radius:var(--r-group);
+  background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.015) 100%);
+  border:1px solid var(--hairline-2); box-shadow:var(--top), var(--e1);
+}
+.step .n{
+  font-size:12.5px; font-weight:600; color:var(--gold-light);
+  font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:isolate;
+  padding-block-start:2px; min-width:18px;
+}
+.step .t{font-weight:600; display:block; margin-bottom:2px}
+.step .d{font-size:13.5px; line-height:1.7; color:#c3cbd7}
+.ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+
+/* copy block */
+.copybar{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin:var(--s3) 0 var(--s2);
+}
+button{
+  font-family:inherit; font-size:14px; font-weight:600; letter-spacing:0;
+  min-height:48px; padding:0 22px; border-radius:var(--r-control);
+  border:1px solid rgba(201,162,39,.75); color:var(--gold-light);
+  background:linear-gradient(180deg, rgba(201,162,39,.16) 0%, rgba(201,162,39,.05) 100%);
+  box-shadow:var(--top), 0 1px 2px rgba(4,10,20,.5), 0 2px 10px rgba(4,10,20,.35);
+  cursor:pointer; transition:transform var(--micro), background var(--state), color var(--state), box-shadow var(--state);
+  display:inline-flex; align-items:center; gap:8px;
+}
+button:hover{background:linear-gradient(180deg, rgba(201,162,39,.3) 0%, rgba(201,162,39,.14) 100%); color:#fff}
+button:active{transform:translateY(1px); box-shadow:var(--top), 0 1px 1px rgba(4,10,20,.5)}
+button:focus-visible{outline:2px solid var(--gold-light); outline-offset:3px}
+button.done{border-color:rgba(201,162,39,.9); color:#0b1424; background:linear-gradient(180deg,var(--gold-light) 0%, var(--gold) 100%)}
+#status{font-size:12.5px; color:var(--muted); min-height:1.2em}
+pre{
+  margin:0; padding:16px 14px; border-radius:var(--r-card);
+  background:linear-gradient(180deg,#0a1424 0%, #080f1c 100%);
+  border:1px solid var(--hairline); box-shadow:var(--top), var(--e2), inset 0 0 0 1px rgba(0,0,0,.4);
+  color:#d8dfe9; font-size:11.5px; line-height:1.62;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  direction:ltr; text-align:left; unicode-bidi:isolate;
+  white-space:pre-wrap; overflow-wrap:break-word; word-break:normal;
+  max-height:56vh; overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+pre::-webkit-scrollbar{width:6px}
+pre::-webkit-scrollbar-thumb{background:rgba(201,162,39,.35); border-radius:999px}
+
+/* locks */
+.locks{list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; gap:10px}
+.locks li{
+  display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:baseline;
+  padding-block:10px; border-block-end:1px solid var(--hairline-2);
+}
+.locks li:last-child{border-block-end:0}
+.mark{
+  width:7px; height:7px; border-radius:2px; background:var(--gold);
+  box-shadow:0 0 10px rgba(201,162,39,.7); transform:rotate(45deg) translateY(-2px);
+}
+.locks .t{font-weight:600}
+.locks .d{display:block; font-size:13.5px; line-height:1.7; color:#c3cbd7}
+
+/* gaps */
+.gaps{list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; gap:12px}
+.gaps li{
+  padding:14px; border-radius:var(--r-group);
+  border:1px solid var(--hairline-2);
+  background:linear-gradient(180deg, rgba(255,255,255,.035) 0%, rgba(255,255,255,.01) 100%);
+  box-shadow:var(--top);
+}
+.gaps .t{font-weight:600; display:block}
+.gaps .d{font-size:13.5px; line-height:1.7; color:#c3cbd7}
+
+/* footer */
+footer{margin-top:var(--s6); padding:var(--s4) 0 var(--s5); border-block-start:1px solid var(--hairline-2)}
+.foot{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:baseline; justify-content:space-between}
+.foot .brand{font-weight:600; color:var(--paper)}
+.links{margin:14px 0 0; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12.5px}
+.links a{color:var(--gold-light); text-decoration:none; border-block-end:1px solid rgba(201,162,39,.4); padding-block-end:1px; transition:color var(--state),border-color var(--state)}
+.links a:hover{color:#fff; border-color:var(--gold-light)}
+.foot .en{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); direction:ltr; unicode-bidi:isolate}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow"><span class="dot"></span>kemo-ui · v1.0</div>
+    <h1>ستايل كيمو<span class="en">KEMO-UI</span></h1>
+    <p class="lede">ملف واحد فيه <b>شكل شغلك</b>: الألوان، الخط، النور، والمجسمات، والحركة. تلصقه في أي أداة بتبني بيها موقع، فتطلع الحاجة بنفس الشكل من أول مرة — بدل ما تعيد وتزيد عشرة مرات.</p>
+
+    <div class="obj" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="cast"></div>
+      <div class="stack">
+        <div class="sheet s3"></div>
+        <div class="sheet s2"></div>
+        <div class="sheet s1"></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <span class="num" aria-hidden="true">01</span>
+    <h2>إزاي تستخدمه</h2>
+    <ol class="steps">
+      <li class="step"><span class="n">1</span><span><span class="t">انسخ البلوك</span><span class="d">اضغط «انسخ» تحت القسم الجاي. بيتنسخ كله مرة واحدة.</span></span></li>
+      <li class="step"><span class="n">2</span><span><span class="t">الصقه أول حاجة</span><span class="d">في أول رسالة للأداة، قبل طلبك. تشتغل مع <span class="ltr">Lovable</span> وكلود و<span class="ltr">Figma AI</span> وأي أداة بتبني مواقع. وبعد البلوك اكتب طلبك عادي: «ابني الصفحة دي».</span></span></li>
+      <li class="step"><span class="n">3</span><span><span class="t">لو خرجت عن الشكل، رجّعها</span><span class="d">قول للأداة: «التزم بالباند في القسم <span class="ltr">0</span>». غالباً الغلط بيبدأ من هناك.</span></span></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="num" aria-hidden="true">02</span>
+    <h2>البلوك</h2>
+    <p class="small">ده النص كامل. بالإنجليزي عشان كل الأدوات تفهمه، ومكتوب للأداة اللي ما تعرفكش.</p>
+    <div class="copybar">
+      <button id="copy" type="button">انسخ البلوك</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+    <pre id="spec">KEMO-UI v1.0 · ستايل كيمو
+The design contract for every page built for Kemo (محمد كمال). Apply all of it. Where it conflicts with a framework default, this wins.
+
+0 · BANS — the five things he has already rejected. Never ship them.
+1. Flat cards. A flat fill, one 1px shadow and an icon in the corner is a template, not a design. Raised surfaces follow §4.
+2. An icon standing in for a thing. If a block means hotel, ticket, passport, plane, visa stamp, then it must look like that object in perspective with light on it. A rounded rectangle with a glyph inside is banned.
+3. Decoration that sits still. Every ornament either moves slowly forever or is deleted. A static ring, a static gold line, a static blob: banned.
+4. Generic web furniture: purple-to-blue or violet-to-pink SaaS gradients, glassmorphism as a default surface, emoji as icons, stock abstract-tech art, Lorem ipsum, three identical cards in a row, everything centred, a card whose only content is a heading and a chevron.
+5. Typographic damage to Arabic: letter-spacing on Arabic, uppercase Arabic, justified Arabic, Arabic body line-height under 1.6.
+Also banned: a zero shown before the user has typed anything, parallax that fights the scroll, any one-shot animation longer than 450ms.
+
+1 · COLOUR
+One accent per page. It marks the chosen, the known, or the one number that matters. Never a second accent meaning "secondary" — use the muted ink instead.
+Default palette, navy and gold, for the personal brand and the travel work:
+--night #0b1424, --night-2 #111d31, --navy #16233a, --gold #c9a227, --gold-light #e3c36b, --paper #e8e1d0, --muted #aab4c2.
+Gold never fills a large area. It draws a 1px line, a mark, a numeral, a small label, an edge light. A gold panel bigger than a button is wrong.
+A product with its own palette overrides the default, and two palettes never meet on one page. Ionz tools: --brand #650c9c, --brand-dark #520a7f, --brand-light #a85cc8, --brand-wash #f3e5fa, --ink #1f1b2b, --ink-2 #6b6577, --ink-3 #918c9c, --hairline #e8e6ec, --danger #b3261e.
+Text on an accent surface is #ffffff, never the accent darkened. A negative money value turns the whole result panel to the danger treatment, not just the digits.
+
+2 · TYPE
+Readex Pro everywhere, weights 300–700, one family. Ship the woff2 (arabic + latin subsets, unicode-range) or load it from Google Fonts under the same family name; never substitute Inter, Cairo or Tajawal.
+font-family: 'Readex Pro', 'Segoe UI', Tahoma, system-ui, sans-serif;
+Six sizes, no more:
+  display  clamp(38px, 11.5vw, 52px) / 1.08 / 600 — the one number, or the hero line
+  title    26px, 30px from 720px / 1.35 / 600
+  section  17px / 1.4 / 600
+  body     15px / 1.7 / 400
+  meta     12.5px / 1.7 / 400
+  micro    11px / 1.5 / 500, Latin only, +0.2em tracking
+Hierarchy comes from weight and space, not from more sizes.
+Arabic: letter-spacing 0 always, tracking breaks the cursive joins. Line-height 1.7 for body, 1.6 floor. text-align: start, never justify. No text-transform. Numbers, codes and Latin words inside an Arabic sentence get direction:ltr; unicode-bidi:isolate; display:inline-block.
+Numerals: Latin digits, font-variant-numeric: tabular-nums, comma-grouped (1,510). Arabic-Indic digits (٥٬٠٠٠) only in devotional counters.
+Amiri is allowed only for Quran, hadith and salawat text. Nothing else.
+
+3 · SPACE AND RADIUS
+Space scale: 8 / 12 / 18 / 28px. Larger gaps are doubles (56, 84) — never a new number.
+Radius: shell 22, card 16, group 14, control 12, field 11, small 10, pill 999. A panel inside a panel drops exactly one step. One surface is one radius; never mix a square corner into a rounded page.
+Content width: 1040px for a section, 720px for a text column, gutter 18px (22px from 720px). Mobile-first: design at 390px, then widen. Nothing may depend on hover.
+
+4 · LIGHT — every raised surface, four parts
+1. Top highlight: inset 0 1px 0 rgba(255,255,255,.35) on dark, #ffffff on light. This is the lit edge; without it the surface reads as paper.
+2. Ambient shadow: 0 2px 10px rgba(4,10,20,.45) on dark, rgba(31,27,43,.10) on light.
+3. Contact shadow: 0 1px 2px rgba(4,10,20,.5), tight under the edge.
+4. Surface gradient: linear-gradient(180deg, lighter 0%, base 100%). A perfectly flat fill on a large surface is banned.
+Elevation: e1 card 0 1px 2px + 0 1px 3px; e2 panel 0 1px 2px + 0 2px 10px; e3 hero or result 0 2px 6px + 0 24px 48px -20px rgba(0,0,0,.6). Only e3 may carry a colour tint, and only on the hero or the result.
+
+5 · THE 3D OBJECTS — the part he judges first
+Build the object, do not draw its icon. Acceptable techniques, in order of preference: CSS 3D transforms with per-face gradients; inline SVG with linearGradient, feGaussianBlur and a specular ellipse; three.js for one hero object only. Never a flat vector illustration.
+Three lights on every object: a warm key from the upper front (the only light allowed to be bright), a cool fill at 25–40% from the opposite side so the shadow side still reads, and a gold rim light along the edge that faces the camera. The rim is what makes it look photographed.
+Materials: metal (gold) is a tight specular, a dark ambient and a reflected horizon band. Glass is a 4–8% white fill, a bright rim and a soft inner glow. Paper and card take a 1–3% noise texture and a warm shadow. Stone is low specular, matte gradient, sharp contact shadow.
+Every object casts a contact shadow on the surface it sits on, offset away from the key light, blurring wider and fading as the object lifts. An object with a hard drop shadow looks pasted on.
+Silhouette first: at 390px the object must be identifiable from its outline alone at 240px wide. If it needs a label to be understood, rebuild it.
+One object per section, one subject per object. A hotel is a building with a roof, a window grid and a door. A ticket is a perforated card with a torn stub and a printed route. A passport is a book with a spine, gold foil and page edges. A plane is a fuselage with a wing in perspective. Detail lives in the geometry, not in an icon inside a box.
+Background numerals: one large Latin numeral per section, 120–260px, weight 300, gold at 6–9% opacity, behind the object and never inside a card. He asked for this device by name.
+Ambient: a soft radial bloom behind the hero, and a thin gold ring that rotates — conic-gradient masked to a ring, 26s linear infinite, opacity ≤ .5.
+
+6 · MOTION
+Tokens: micro 160ms ease; state 180ms ease; move 320ms cubic-bezier(.2,.7,.3,1); enter 300ms same curve; count 420ms ease-out for a number changing; ambient 18–26s infinite for decoration.
+A one-shot animation is a transition and stays under 450ms. Decoration repeats forever, slowly, at low opacity — that is what makes a page read as a lit object instead of a picture.
+Animate transform and opacity only, never width, height, top or box-shadow. Press feedback is translateY(1px) with a reduced shadow, never a scale-up. Stagger list items 40ms, three steps maximum. Scroll-linked motion is eased (lerp ≤ .08), capped at 25° of rotation and 40px of travel, and never fights the scroll.
+prefers-reduced-motion: reduce kills every animation and transition on the page with one media query.
+
+7 · PAGE SHAPE — a one-page site
+Hero: one positioning line (what this is, for whom), one 3D object, one action. Nothing else above the fold, no carousel.
+Then one section per service or idea, in the order the business sells them: its own object, its own numeral, a 17px heading and one 15px line of copy. Five sections is the ceiling for a one-pager.
+Then a closing block: the path (1 → 2 → 3), the mark, one line of reassurance, one action.
+Rhythm: 84px between sections on mobile, 120px from 720px. A hairline separates groups, a gap separates sections, space lives inside a group.
+Every page ends with a real way to reach the business: phone, WhatsApp, form. A page with no next step is unfinished.
+
+8 · RTL
+&lt;html lang="ar" dir="rtl"&gt;. Logical properties only: margin-inline, padding-inline, inset-inline, border-inline-start, text-align:start. A physical left or right is a bug.
+Next arrows point left. An accent bar sits on the start edge. A number input is dir="ltr" inside its RTL label. Icons that carry direction are mirrored; logos, clocks and checkmarks are not.
+
+9 · PROVE IT BEFORE YOU HAND IT OVER
+1. Screenshot at 390px and read it: is the object identifiable from its outline, is the gold a line rather than a fill, is anything flat?
+2. Scroll the whole page: does the decoration move, does anything jank?
+3. Check the light: does every raised surface carry a top highlight, an ambient and a contact shadow?
+4. Check the Arabic: zero letter-spacing, line-height ≥1.6, nothing justified, numbers isolated.
+5. Check the next step: is there one action, and does it work?
+6. Grep the CSS against the banned list in §0. If anything hits, fix it before delivering.</pre>
+  </section>
+
+  <section>
+    <span class="num" aria-hidden="true">03</span>
+    <h2>بيقفل إيه بالظبط</h2>
+    <ul class="locks">
+      <li><span class="mark" aria-hidden="true"></span><span><span class="t">الكروت الفلاتة</span><span class="d">كل سطح بارز لازم يكون فيه نور من فوق وظل واسع وظل لاصق. ظل واحد رفيع = كارت جاهز من قالب.</span></span></li>
+      <li><span class="mark" aria-hidden="true"></span><span><span class="t">الأيقونة اللي بتقف مكان الحاجة</span><span class="d">الفندق لازم يبان فندق، والتذكرة تبان تذكرة — بميل ونور وظل، مش مربع وفيه رمز.</span></span></li>
+      <li><span class="mark" aria-hidden="true"></span><span><span class="t">الزينة الواقفة</span><span class="d">أي شكل زينة إما يتحرك ببطء على طول، أو يتشال. ده اللي كنت بتقوله عن الدايرة.</span></span></li>
+      <li><span class="mark" aria-hidden="true"></span><span><span class="t">الجرادينت البنفسجي-الأزرق</span><span class="d">ومعاه الجلاسمورفيزم، والإيموجي كأيقونات، وثلاث كروت متطابقة في صف.</span></span></li>
+      <li><span class="mark" aria-hidden="true"></span><span><span class="t">الحروف العربي بمسافات</span><span class="d">المسافات بين الحروف بتكسر وصل العربي. صفر مسافات، وسطر واسع، ومش justified.</span></span></li>
+      <li><span class="mark" aria-hidden="true"></span><span><span class="t">الصفر قبل ما تكتب</span><span class="d">الخانة تفتح فاضية بخط رمادي، والنتيجة تبان شرطة — مش صفر.</span></span></li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="num" aria-hidden="true">04</span>
+    <h2>مش بيغطي إيه</h2>
+    <ul class="gaps">
+      <li><span class="t">اللوجو</span><span class="d">لسه ما اتحددش، فمافيش شكل ليه في الملف. لما يتقرر بيتضاف.</span></li>
+      <li><span class="t">المجسمات الجاهزة</span><span class="d">الملف بيقول إزاي تتبني وتتنور، بس ما بيجيبش موديلات. لو محتاج مجسم ثقيل بثلاثي الأبعاد حقيقي، ده شغل زيادة.</span></li>
+      <li><span class="t">الخط</span><span class="d">Readex Pro لازم يتحمّل من جوجل فونتس أو يتحط في المشروع. الملف بيقول كده، بس ما بيجيبش الملف نفسه.</span></li>
+    </ul>
+    <p class="small" style="margin-top:18px">دي نسخة المواقع. لو عايز نسخة الأدوات (حاسبة أيونز وشبهها) قول لي — القواعد موجودة، بس الألوان بتتغير.</p>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span class="brand">ستايل كيمو</span>
+      <span class="en">kemo-ui · v1.0 · 19 dec 2026</span>
+    </div>
+    <p class="links">
+      <a href="https://github.com/kemooooooz/kemo-ui" rel="noopener">المستودع على GitHub</a>
+      <a href="kemo-ui.md" rel="noopener">الملف كنص — kemo-ui.md</a>
+    </p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy');
+  var status = document.getElementById('status');
+  var pre = document.getElementById('spec');
+  var timer;
+
+  function say(msg){
+    status.textContent = msg;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ status.textContent = ''; btn.classList.remove('done'); btn.textContent = 'انسخ البلوك'; }, 2400);
+  }
+
+  function done(){
+    btn.classList.add('done');
+    btn.textContent = 'اتنسخ ✓';
+    say('البلوك كله في الكليبورد. الصقه في الأداة.');
+  }
+
+  function legacy(){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(pre);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      var ok = document.execCommand('copy');
+      s.removeAllRanges();
+      if(ok){ done(); return; }
+      say('مش عارف ينسخ لوحده — اضغط مطوّل على النص واختار «نسخ».');
+    }catch(e){
+      say('مش عارف ينسخ لوحده — اضغط مطوّل على النص واختار «نسخ».');
+    }
+  }
+
+  btn.addEventListener('click', function(){
+    var text = pre.textContent;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(legacy);
+    } else {
+      legacy();
+    }
+  });
+})();
+</script>
+</body>
+</html>
